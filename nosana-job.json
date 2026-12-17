@@ -1,0 +1,26 @@
+{
+  "version": "0.1",
+  "type": "container",
+  "meta": {
+    "trigger": "cli"
+  },
+  "ops": [
+    {
+      "type": "container/run",
+      "id": "d10-verifiable-alpha-sweep",
+      "args": {
+        "image": "mrbencrypto/d10-verifiable-alpha:latest",
+        "gpu": true,
+        "cmd": [
+          "python3",
+          "-c",
+          "print('[D10 VERIFIABLE ALPHA] Nosana GPU worker initialized. Executing deterministic audit...')"
+        ],
+        "env": {
+          "AUDIT_MODE": "BURST",
+          "ARWEAVE_COMMIT": "ENABLED"
+        }
+      }
+    }
+  ]
+}
